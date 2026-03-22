@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notitas para mi chiquita preciosa ❤️</title>
+  <style>
+    :root {
+      --fondo-1: #fff7fb;
+      --fondo-2: #eef9ff;
+      --tarjeta: rgba(255, 255, 255, 0.84);
+      --borde-tarjeta: rgba(255, 255, 255, 0.95);
+      --texto: #5a4258;
+      --titulo: #d85d8c;
+      --sombra: 0 18px 45px rgba(198, 123, 162, 0.18);
+      --celeste: #8cc8ff;
+      --rosita: #ffd6e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at top left, rgba(255, 214, 232, 0.8), transparent 35%),
+        radial-gradient(circle at top right, rgba(140, 200, 255, 0.45), transparent 32%),
+        radial-gradient(circle at bottom center, rgba(255, 248, 196, 0.7), transparent 28%),
+        linear-gradient(140deg, var(--fondo-1), var(--fondo-2));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .contenedor {
+      position: relative;
+      z-index: 1;
+      width: min(1100px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .encabezado {
+      text-align: center;
+      padding: 24px 0 10px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      color: var(--titulo);
+      text-shadow: 0 5px 18px rgba(216, 93, 140, 0.15);
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+      animation: aparecerArriba 1.1s ease;
+    }
+
+    .subtitulo {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: clamp(1rem, 2.2vw, 1.12rem);
+      opacity: 0.86;
+      animation: aparecerArriba 1.25s ease;
+    }
+
+    .escena-nota {
+      margin-top: 28px;
+      display: grid;
+      justify-items: center;
+    }
+
+    .adorno-superior {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      animation: balanceo 4.5s ease-in-out infinite;
+      user-select: none;
+      margin-bottom: 14px;
+    }
+
+    .marco {
+      position: relative;
+      width: min(860px, 100%);
+      padding: 16px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 24px 60px rgba(139, 123, 158, 0.16);
+      backdrop-filter: blur(16px);
+    }
+
+    .marco::before,
+    .marco::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border-radius: 28px;
+    }
+
+    .marco::before {
+      inset: 10px;
+      border: 1px dashed rgba(216, 93, 140, 0.18);
+    }
+
+    .marco::after {
+      width: 120px;
+      height: 120px;
+      right: -22px;
+      top: -18px;
+      background: radial-gradient(circle, rgba(255, 214, 232, 0.8), transparent 65%);
+      filter: blur(6px);
+    }
+
+    .figuras-laterales {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .figura {
+      position: absolute;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      animation: rebote 5s ease-in-out infinite;
+      opacity: 0.92;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.08));
+      user-select: none;
+    }
+
+    .figura.izquierda { left: 16px; bottom: 18px; }
+    .figura.derecha { right: 16px; top: 18px; animation-delay: -2.2s; }
+
+    .tarjeta-nota {
+      position: relative;
+      overflow: hidden;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde-tarjeta);
+      border-radius: 28px;
+      padding: clamp(22px, 5vw, 38px);
+      box-shadow: var(--sombra);
+      animation: entradaTarjeta 1.2s ease;
+    }
+
+    .tarjeta-nota::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(255, 214, 232, 0.5), transparent 18%),
+        radial-gradient(circle at 92% 16%, rgba(140, 200, 255, 0.35), transparent 18%),
+        radial-gradient(circle at 85% 100%, rgba(247, 217, 137, 0.26), transparent 22%);
+      pointer-events: none;
+    }
+
+    .boton-desplegar {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #5f4a61;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(231,245,255,0.95));
+      box-shadow: 0 12px 24px rgba(162, 143, 171, 0.14);
+      transition: transform .2s ease, box-shadow .25s ease, background .25s ease;
+      margin-bottom: 20px;
+    }
+
+    .boton-desplegar:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 28px rgba(172, 149, 170, 0.2);
+    }
+
+    .contenido-nota {
+      position: relative;
+      z-index: 1;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: max-height .7s ease, opacity .5s ease, transform .5s ease;
+    }
+
+    .contenido-nota.activo {
+      max-height: 1200px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mensaje {
+      font-size: clamp(1.03rem, 2.1vw, 1.18rem);
+      line-height: 1.95;
+      text-align: justify;
+      white-space: pre-wrap;
+      min-height: 220px;
+      padding-right: 6px;
+    }
+
+    .mensaje::first-letter {
+      font-size: 2.2em;
+      float: left;
+      line-height: 0.95;
+      padding-right: 8px;
+      color: #d85d8c;
+      font-family: Georgia, serif;
+    }
+
+    .firma {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      font-style: italic;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .acciones {
+      margin-top: 18px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .boton-icono {
+      width: 58px;
+      height: 58px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.6rem;
+      background: rgba(255,255,255,0.84);
+      box-shadow: 0 14px 25px rgba(172, 149, 170, 0.14);
+      transition: transform .2s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .boton-icono:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 18px 28px rgba(172, 149, 170, 0.2);
+      background: rgba(255,255,255,0.97);
+    }
+
+    .boton-icono:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .nota-inferior {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.92rem;
+      opacity: 0.72;
+    }
+
+    .elemento-flotante {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      z-index: 3;
+      animation: subirElemento linear forwards;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.08));
+      user-select: none;
+    }
+
+    @keyframes aparecerArriba {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes balanceo {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-8px); }
+    }
+
+    @keyframes entradaTarjeta {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes rebote {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-4deg); }
+      50% { transform: translateY(2px) rotate(3deg); }
+      75% { transform: translateY(-10px) rotate(-2deg); }
+    }
+
+    @keyframes subirElemento {
+      to { transform: translateY(-115vh) translateX(var(--desvio, 0px)) scale(1.2); opacity: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .contenedor {
+        width: min(100% - 18px, 1000px);
+        padding-top: 18px;
+      }
+
+      .marco {
+        padding: 10px;
+        border-radius: 24px;
+      }
+
+      .tarjeta-nota {
+        border-radius: 22px;
+      }
+
+      .mensaje {
+        text-align: left;
+        line-height: 1.8;
+      }
+
+      .figura.izquierda { left: 8px; bottom: 10px; }
+      .figura.derecha { right: 8px; top: 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .boton-desplegar {
+        width: 100%;
+      }
+
+      .mensaje {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <section class="encabezado">
+      <h1>Notitas para mi chiquita preciosa 🩵</h1>
+    </section>
+
+    <section class="escena-nota">
+      <div class="marco">
+        <div class="figuras-laterales">
+          <div class="figura izquierda">🐼</div>
+          <div class="figura derecha">🦕</div>
+        </div>
+
+        <article class="tarjeta-nota">
+          <button class="boton-desplegar" id="botonDesplegar">🩵 Abrir notita 🦕</button>
+
+          <div class="contenido-nota" id="contenidoNota">
+            <div class="mensaje" id="mensajeNota">
+Mi chiquitita preciosa solo pasaba para dejarte un mensajitoooo porque me siento muy muy feliz de que estés en mi vida porque me haces sentir muy afortunado de tenerte junto a mi y solo quiero que recuerdes que te quiero con todo mi corazoncitoooo de verdad que tú haces de mis días los más bonitos y talvez no te lo diga a diario pero muchas gracias por estar aquí y cada día demostrarme tu amorcito y lo que queremos lograr juntitos, de verdad me encanta sentirme así de enamorado de ti es algo que estoy experimentando por primera vez y es hermoso hermoso jiji te quiero mi chiquita preciosa jamás lo olvides y sobre todoooo no olvides que eres una mujer perfecta única y maravillosa jiji gracias a Diosito por ponerte en mi camino te quiero mucho mucho mucho mi todooo 🩵🦕
+            </div>
+
+            <div class="firma">Me encantas! 🩵</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="acciones">
+        <button class="boton-icono" id="botonCorazon" aria-label="corazon celeste">🩵</button>
+        <button class="boton-icono" id="botonDinosaurio" aria-label="dinosaurio">🦕</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const raiz = document.documentElement;
+    const botonDesplegar = document.getElementById('botonDesplegar');
+    const contenidoNota = document.getElementById('contenidoNota');
+    const botonCorazon = document.getElementById('botonCorazon');
+    const botonDinosaurio = document.getElementById('botonDinosaurio');
+
+    const temas = [
+      {
+        titulo: '#d85d8c',
+        texto: '#5a4258',
+        fondo1: '#fff7fb',
+        fondo2: '#eef9ff'
+      },
+      {
+        titulo: '#6c79b8',
+        texto: '#4f5470',
+        fondo1: '#f7fbff',
+        fondo2: '#eef6ff'
+      },
+      {
+        titulo: '#5f7f67',
+        texto: '#4a514d',
+        fondo1: '#f7fff6',
+        fondo2: '#eefaf4'
+      }
+    ];
+
+    let temaActual = 0;
+    let abierto = false;
+
+    botonDesplegar.addEventListener('click', () => {
+      abierto = !abierto;
+      contenidoNota.classList.toggle('activo', abierto);
+      botonDesplegar.textContent = abierto ? '🩵 Cerrar notita 🦕' : '🩵 Abrir notita 🦕';
+    });
+
+    function lanzarElementos(lista, cantidad) {
+      for (let i = 0; i < cantidad; i++) {
+        const elemento = document.createElement('span');
+        elemento.className = 'elemento-flotante';
+        elemento.textContent = lista[Math.floor(Math.random() * lista.length)];
+        elemento.style.left = Math.random() * 100 + 'vw';
+        elemento.style.fontSize = (Math.random() * 14 + 18) + 'px';
+        elemento.style.animationDuration = (Math.random() * 2.8 + 3.8) + 's';
+        elemento.style.setProperty('--desvio', ((Math.random() - 0.5) * 120) + 'px');
+        document.body.appendChild(elemento);
+        setTimeout(() => elemento.remove(), 7000);
+      }
+    }
+
+    botonCorazon.addEventListener('click', () => {
+      temaActual = (temaActual + 1) % temas.length;
+      const tema = temas[temaActual];
+      raiz.style.setProperty('--titulo', tema.titulo);
+      raiz.style.setProperty('--texto', tema.texto);
+      raiz.style.setProperty('--fondo-1', tema.fondo1);
+      raiz.style.setProperty('--fondo-2', tema.fondo2);
+      lanzarElementos(['🩵', '🩷', '💘','❤️‍🔥','💓'], 12);
+    });
+
+    botonDinosaurio.addEventListener('click', () => {
+      lanzarElementos(['🦕', '🦖', '🐼'], 14);
+    });
+  </script>
+</body>
+</html>
